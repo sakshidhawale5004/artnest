@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artwork Details | ArtNest – Online Art Gallery India</title>
+<meta name="description" content="Acquire original handmade paintings and museum-grade framed fine art prints directly from verified Indian artists.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="topbar text-center" id="topPromo">
+  Complimentary Insured Pan-India Delivery · Use code <b class="promo-code">WELCOME10</b> or <b class="promo-code">ART10</b> for 10% off your first acquisition
+  <button type="button" class="topbar-close" aria-label="Dismiss announcement">&times;</button>
+</div>
+
+<header class="site-header">
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand logo" href="index.html">
+        <span class="logo-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>Art<span class="accent">Nest</span><small>.in</small></span>
+      </a>
+      <div class="d-flex align-items-center order-lg-3 header-icons">
+        <button class="icon-btn" data-bs-toggle="modal" data-bs-target="#searchModal" aria-label="Search artworks"><i class="bi bi-search"></i></button>
+        <a class="icon-btn d-none d-sm-inline-flex" href="login.html" aria-label="Collector Account"><i class="bi bi-person"></i></a>
+        <a class="icon-btn" href="wishlist.html" aria-label="Saved Artworks"><i class="bi bi-heart"></i><span class="count" id="wishCount">0</span></a>
+        <button class="icon-btn" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer" aria-label="Shopping Bag"><i class="bi bi-bag"></i><span class="count" id="cartCount">0</span></button>
+        <button class="navbar-toggler ms-1" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle Menu"><i class="bi bi-list"></i></button>
+      </div>
+      <div class="collapse navbar-collapse order-lg-2" id="mainNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item dropdown mega">
+            <a class="nav-link dropdown-toggle active" href="paintings.html" data-bs-toggle="dropdown">Paintings</a>
+            <div class="dropdown-menu cat-menu">
+              <div class="mega-inner">
+                <div class="mega-feature">
+                  <div>
+                    <div class="mega-feature-img mb-3"><img src="assets/img/gallery/medium-prints.jpg" alt="Framed Fine Art Prints"></div>
+                    <span class="eyebrow">Museum Framing</span>
+                    <h6 class="font-serif mt-1 mb-1">Custom Framed Prints</h6>
+                    <p class="small text-muted mb-3">Archival cotton rag editions in brass, oak &amp; matte ash frames.</p>
+                  </div>
+                  <a href="paintings.html?type=print" class="btn btn-sm btn-dark w-100">Browse Prints</a>
+                </div>
+                <ul class="list-unstyled mega-links mb-0">
+                  <li><a class="dropdown-item fw-semibold text-gold-dark" href="paintings.html">All Curated Paintings</a></li>
+                  <li><a class="dropdown-item" href="paintings.html?cat=abstract">Abstract Paintings</a></li>
+                  <li><a class="dropdown-item" href="paintings.html?cat=buddha">Buddha Paintings</a></li>
+                  <li><a class="dropdown-item" href="paintings.html?cat=cityscape">Cityscape Paintings</a></li>
+                  <li><a class="dropdown-item" href="paintings.html?cat=figurative">Figurative Paintings</a></li>
+                  <li><a class="dropdown-item" href="paintings.html?cat=flower">Flower Paintings</a></li>
+                  <li><a class="dropdown-item" href="paintings.html?cat=ganesha">Ganesha Paintings</a></li>
+                  <li><a class="dropdown-item" href="paintings.html?cat=landscape">Landscape Paintings</a></li>
+                  <li><a class="dropdown-item" href="paintings.html?cat=madhubani">Madhubani Paintings</a></li>
+                  <li><a class="dropdown-item" href="paintings.html?cat=modern">Modern Paintings</a></li>
+                  <li><a class="dropdown-item" href="paintings.html?cat=nature">Nature Paintings</a></li>
+                  <li><a class="dropdown-item" href="paintings.html?cat=radha-krishna">Radha Krishna Paintings</a></li>
+                  <li><a class="dropdown-item" href="paintings.html?cat=warli">Warli Paintings</a></li>
+                  <li><a class="dropdown-item" href="paintings.html?cat=wildlife">Wildlife Paintings</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="offers.html">Offers</a></li>
+          <li class="nav-item"><a class="nav-link" href="artists.html">Top Artists</a></li>
+          <li class="nav-item"><a class="nav-link" href="sell-paintings.html">Sell Paintings</a></li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- Gallerist-style Breadcrumb + Prev/Next Utility Strip -->
+  <div class="pdp-bar">
+    <div class="container d-flex justify-content-between align-items-center">
+      <nav aria-label="breadcrumb"><ol class="breadcrumb mb-0" id="pCrumb"></ol></nav>
+      <div class="d-flex align-items-center gap-3">
+        <a id="pPrev" href="#" class="text-muted" title="Previous artwork"><i class="bi bi-chevron-left"></i> Prev</a>
+        <a href="paintings.html" class="text-muted" title="All paintings"><i class="bi bi-grid"></i></a>
+        <a id="pNext" href="#" class="text-muted" title="Next artwork">Next <i class="bi bi-chevron-right"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <section class="py-5">
+    <div class="container" id="productWrap">
+      <div class="row g-5">
+        <!-- Interactive Wall & Framing Studio -->
+        <div class="col-lg-6">
+          <div class="sticky-lg-top" style="top:92px">
+            <div class="studio-stage" id="pStudioStage">
+              <div class="wall-sofa"></div>
+              <div class="framed-artwork frame-wrapped" id="pFrameBox">
+                <img id="pImg" src="" alt="">
+              </div>
+            </div>
+            <div class="studio-view-pills justify-content-center">
+              <button type="button" class="studio-pill active" data-studio-view="canvas"><i class="bi bi-image me-1"></i>Artwork Study</button>
+              <button type="button" class="studio-pill" data-studio-view="room-wall-living"><i class="bi bi-house me-1"></i>Sunlit Living Wall</button>
+              <button type="button" class="studio-pill" data-studio-view="room-wall-charcoal"><i class="bi bi-lamp me-1"></i>Dark Gallery Wall</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Artwork Details, Frame Selectors, Make an Offer & Provenance -->
+        <div class="col-lg-6">
+          <span class="eyebrow" id="pCat"></span>
+          <h1 class="font-serif mt-1 mb-1" id="pTitle"></h1>
+          <p class="mb-3 small text-muted">Created by <a id="pArtist" href="#" class="text-gold-dark fw-semibold"></a></p>
+
+          <div class="d-flex align-items-baseline gap-3 my-3">
+            <span class="fs-2 fw-semibold" id="pPrice"></span>
+            <del class="text-muted" id="pMrp"></del>
+            <span class="badge bg-dark text-white" id="pOff"></span>
+          </div>
+          <p class="small text-muted mb-4">Inclusive of taxes · Complimentary insured pan-India delivery</p>
+
+          <div class="mb-3">
+            <div class="small fw-semibold text-uppercase mb-2" style="font-size:.72rem;letter-spacing:.1em">Dimensions (Inches)</div>
+            <div class="swatch-group" id="pSizes"></div>
+          </div>
+
+          <div class="mb-4">
+            <div class="small fw-semibold text-uppercase mb-2" style="font-size:.72rem;letter-spacing:.1em">Museum Framing Preview</div>
+            <div class="swatch-group" id="pFrames"></div>
+          </div>
+
+          <div class="d-flex gap-2 mb-3">
+            <div class="qty"><button type="button" data-q="-1">−</button><input id="pQty" value="1" readonly><button type="button" data-q="1">+</button></div>
+            <button class="btn btn-gold flex-grow-1" id="pAdd"><i class="bi bi-bag-plus me-1"></i> Add to Bag</button>
+            <button class="btn btn-outline-dark" id="pWish" aria-label="Wishlist"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            <a class="btn btn-dark flex-grow-1" id="pBuy" href="checkout.html">Buy It Now</a>
+            <button type="button" class="btn btn-outline-gold d-none" id="pOffer"><i class="bi bi-chat-dots me-1"></i> Make an Offer to Artist</button>
+          </div>
+
+          <!-- Collector Provenance Seal -->
+          <div class="coa-seal mb-4">
+            <i class="bi bi-patch-check-fill text-gold-dark fs-3"></i>
+            <div>
+              <b class="d-block">Artist Signed &amp; Certificate of Authenticity Included</b>
+              <span class="text-muted">Verified studio provenance with 7-day insured collector return window.</span>
+            </div>
+          </div>
+
+          <!-- Structured Specifications -->
+          <table class="table table-sm spec-table mb-4">
+            <tbody>
+              <tr><th>Medium</th><td id="pMedium"></td></tr>
+              <tr><th>Surface</th><td id="pSurface"></td></tr>
+              <tr><th>Size</th><td id="pSize"></td></tr>
+              <tr><th>Edition</th><td id="pType"></td></tr>
+              <tr><th>Created In</th><td id="pYear"></td></tr>
+              <tr><th>Presentation</th><td id="pDelivery"></td></tr>
+            </tbody>
+          </table>
+
+          <div class="accordion faq" id="pAcc">
+            <div class="accordion-item">
+              <h2 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#a1">Curator's Note &amp; Story</button></h2>
+              <div id="a1" class="accordion-collapse collapse show" data-bs-parent="#pAcc"><div class="accordion-body small" id="pDesc"></div></div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#a2">Packaging, Shipping &amp; Returns</button></h2>
+              <div id="a2" class="accordion-collapse collapse" data-bs-parent="#pAcc"><div class="accordion-body small">Dispatched within 3–5 working days inside moisture-sealed bubble wrap and reinforced museum wood crating or heavy archival tubes. 7-day easy returns. <a href="policies.html#shipping" class="text-gold-dark fw-medium">Read shipping policy</a>.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#a3">Framing &amp; Care Instructions</button></h2>
+              <div id="a3" class="accordion-collapse collapse" data-bs-parent="#pAcc"><div class="accordion-body small">Hang away from prolonged harsh afternoon glare or direct moisture. Dust gently with a soft dry microfiber brush; never apply chemical cleaners directly onto pigment or gold leaf.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 pt-5 border-top">
+        <div class="sec-head-flanked mb-4"><h3>You May Also Like</h3></div>
+        <div class="row g-3 g-lg-4" id="related"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="newsletter py-5">
+  <div class="container text-center py-2">
+    <span class="eyebrow text-gold">Private Previews</span>
+    <h3 class="font-serif mt-2 mb-2">Join the ArtNest Collector Circle</h3>
+    <p class="mb-4 text-white-50">New studio acquisitions, artist features, and private view invitations — delivered weekly.</p>
+    <form class="nl-form mx-auto d-flex" onsubmit="event.preventDefault();toast('Welcome to the Collector Circle! Use code WELCOME10 for 10% off.');this.reset();">
+      <input type="email" class="form-control" placeholder="Enter your email address" required>
+      <button class="btn btn-gold">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<footer class="site-footer pt-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <a class="logo d-inline-flex mb-3" href="index.html"><span class="logo-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Art<span class="accent">Nest</span><small>.in</small></span></a>
+        <p class="small">ArtNest is India's curated online art gallery connecting discerning collectors with original paintings and museum-grade prints directly from independent Indian artists.</p>
+        <div class="social mt-3"><a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a><a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a href="#" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a><a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a></div>
+      </div>
+      <div class="col-6 col-lg-2"><h6>For Artists</h6><ul><li><a href="sell-paintings.html#advertise">Exhibition &amp; Ads</a></li><li><a href="sell-paintings.html">Artist Registration</a></li><li><a href="tips-for-artists.html">Tips for Artists</a></li><li><a href="artists.html">All Artists</a></li><li><a href="paintings.html">All Paintings</a></li></ul></div>
+      <div class="col-6 col-lg-2"><h6>Categories</h6><ul><li><a href="paintings.html?cat=abstract">Abstract</a></li><li><a href="paintings.html?cat=figurative">Figurative</a></li><li><a href="paintings.html?cat=landscape">Landscape</a></li><li><a href="paintings.html?cat=nature">Nature &amp; Scenery</a></li><li><a href="paintings.html?cat=religious">Religious Art</a></li></ul></div>
+      <div class="col-6 col-lg-2"><h6>Information</h6><ul><li><a href="faq.html">Collector FAQ</a></li><li><a href="video-gallery.html">Studio Videos</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="blog.html">Journal</a></li><li><a href="about.html">About Gallery</a></li></ul></div>
+      <div class="col-6 col-lg-2"><h6>Policies</h6><ul><li><a href="policies.html#privacy">Privacy Policy</a></li><li><a href="policies.html#payment">Payment Policy</a></li><li><a href="policies.html#refund">Refund &amp; Returns</a></li><li><a href="policies.html#shipping">Shipping &amp; Care</a></li><li><a href="policies.html#terms">Terms of Use</a></li></ul></div>
+    </div>
+    <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-2 mt-5 py-3 small">
+      <span>&copy; <span id="yr"></span> ArtNest.in · Curated Fine Art Gallery</span>
+      <span class="pay"><i class="bi bi-shield-check text-gold me-1"></i> Secure Checkout · UPI · Cards · Netbanking</span>
+    </div>
+  </div>
+</footer>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartDrawer">
+  <div class="offcanvas-header border-bottom"><h5 class="offcanvas-title font-serif">Collector Bag</h5><button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button></div>
+  <div class="offcanvas-body d-flex flex-column">
+    <div id="drawerItems" class="flex-grow-1 overflow-auto pe-1"></div>
+    <div class="pt-2 border-top"><div class="small fw-semibold text-uppercase text-muted mb-2" style="font-size:.68rem;letter-spacing:.1em">You May Also Like</div><div id="drawerRecs"></div></div>
+    <div class="border-top pt-3 mt-2">
+      <div class="input-group input-group-sm mb-2"><input id="drawerCouponInput" class="form-control" placeholder="Promo code (ART10 / WELCOME10)"><button type="button" class="btn btn-outline-dark" id="drawerCouponApply">Apply</button></div>
+      <input id="drawerNote" class="form-control form-control-sm mb-3" placeholder="Add gift message or delivery note…">
+      <div class="d-flex justify-content-between small text-success mb-1 d-none" id="drawerDiscRow"><span>Collector Discount</span><b id="drawerDisc">- Rs. 0</b></div>
+      <div class="d-flex justify-content-between mb-3"><span>Estimated Subtotal</span><b class="fs-6" id="drawerTotal">Rs. 0</b></div>
+      <a href="cart.html" class="btn btn-outline-dark w-100 mb-2">View Bag</a>
+      <a href="checkout.html" class="btn btn-gold w-100">Proceed to Checkout</a>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="searchModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content p-4 border-0" style="border-radius:14px"><div class="d-flex justify-content-between align-items-center mb-3"><span class="eyebrow">Search The Collection</span><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><form action="paintings.html" class="d-flex gap-2"><input name="q" class="form-control form-control-lg" placeholder="Search paintings, artists, mediums, or styles…" autofocus><button class="btn btn-gold px-4"><i class="bi bi-search"></i></button></form></div></div></div>
+<div class="toast-wrap"><div id="toast" class="toast align-items-center border-0" role="status"><div class="toast-body"></div></div></div>
+<a href="https://wa.me/910000000000" class="wa-float" aria-label="Art Advisor Concierge"><i class="bi bi-whatsapp"></i><span>Art Advisor</span></a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

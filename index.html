@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buy Original Handmade Paintings Online in India | ArtNest – Curated Art Gallery</title>
+<meta name="description" content="Acquire original handmade paintings and museum-grade fine art prints directly from 500+ curated Indian artists. Insured Pan-India delivery with Certificate of Authenticity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="assets/css/style.css" rel="stylesheet">
+<style>
+  body.an-loading { overflow: hidden; }
+  .an-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #0b0908;
+    color: #f6efe6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .an-loader.is-done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s;
+  }
+</style>
+</head>
+<body class="an-loading">
+<!-- Kinetic Color-Splash Preloader featuring assets/loader.jpeg -->
+<div id="artnestLoader" class="an-loader" role="dialog" aria-label="ArtNest Gallery Opening Sequence">
+  <canvas id="loaderSplashCanvas" class="an-loader-canvas" aria-hidden="true"></canvas>
+  <div class="an-loader-beam an-beam-warm" aria-hidden="true"></div>
+  <div class="an-loader-beam an-beam-cool" aria-hidden="true"></div>
+  <div class="an-loader-grain" aria-hidden="true"></div>
+
+  <div class="an-loader-stage">
+    <div class="an-loader-rings" aria-hidden="true">
+      <span class="an-ring r1"></span>
+      <span class="an-ring r2"></span>
+      <span class="an-ring r3"></span>
+    </div>
+
+    <div class="an-loader-portal" id="loaderPortal">
+      <div class="an-loader-frame">
+        <img src="assets/loader.jpeg" alt="ArtNest Studio Palette and Color Splash" class="an-loader-img">
+        <div class="an-loader-splash-pulse" aria-hidden="true"></div>
+        <div class="an-loader-prism" aria-hidden="true"></div>
+        <div class="an-loader-vignette" aria-hidden="true"></div>
+      </div>
+      <span class="an-float-chip c1" aria-hidden="true"></span>
+      <span class="an-float-chip c2" aria-hidden="true"></span>
+      <span class="an-float-chip c3" aria-hidden="true"></span>
+      <span class="an-float-chip c4" aria-hidden="true"></span>
+    </div>
+
+    <div class="an-loader-hud">
+      <div class="an-loader-brand">
+        <span class="logo-bars an-loader-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="an-brand-word">ART<span class="accent">NEST</span></span>
+      </div>
+      <p class="an-loader-tagline">Where Pigment Meets Provenance</p>
+      <div class="an-loader-meter">
+        <div class="an-loader-track"><span class="an-loader-fill" id="loaderFill"></span></div>
+        <div class="an-loader-meta">
+          <span id="loaderStatus">Awakening the studio palette…</span>
+          <span class="an-loader-pct" id="loaderPct">00%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="an-loader-skip" id="loaderSkip">Enter Gallery <i class="bi bi-arrow-right"></i></button>
+</div>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="topbar text-center" id="topPromo">
+  Complimentary Insured Pan-India Delivery · Use code <b class="promo-code">WELCOME10</b> or <b class="promo-code">ART10</b> for 10% off your first acquisition
+  <button type="button" class="topbar-close" aria-label="Dismiss announcement">&times;</button>
+</div>
+
+<header class="site-header">
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand logo" href="index.html">
+        <span class="logo-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>Art<span class="accent">Nest</span><small>.in</small></span>
+      </a>
+
+      <div class="d-flex align-items-center order-lg-3 header-icons">
+        <button class="icon-btn" data-bs-toggle="modal" data-bs-target="#searchModal" aria-label="Search artworks"><i class="bi bi-search"></i></button>
+        <a class="icon-btn d-none d-sm-inline-flex" href="login.html" aria-label="Collector Account"><i class="bi bi-person"></i></a>
+        <a class="icon-btn" href="wishlist.html" aria-label="Saved Artworks"><i class="bi bi-heart"></i><span class="count" id="wishCount">0</span></a>
+        <button class="icon-btn" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer" aria-label="Shopping Bag"><i class="bi bi-bag"></i><span class="count" id="cartCount">0</span></button>
+        <button class="navbar-toggler ms-1" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle Menu"><i class="bi bi-list"></i></button>
+      </div>
+
+      <div class="collapse navbar-collapse order-lg-2" id="mainNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item dropdown mega">
+            <a class="nav-link dropdown-toggle" href="paintings.html" data-bs-toggle="dropdown">Paintings</a>
+            <div class="dropdown-menu cat-menu">
+              <div class="mega-inner">
+                <div class="mega-feature">
+                  <div>
+                    <div class="mega-feature-img mb-3">
+                      <img src="assets/img/gallery/medium-prints.jpg" alt="Framed Fine Art Prints">
+                    </div>
+                    <span class="eyebrow">Museum Framing</span>
+                    <h6 class="font-serif mt-1 mb-1">Custom Framed Prints</h6>
+                    <p class="small text-muted mb-3">Archival cotton rag editions in brass, oak &amp; matte ash frames.</p>
+                  </div>
+                  <a href="paintings.html?type=print" class="btn btn-sm btn-dark w-100">Browse Prints</a>
+                </div>
+                <ul class="list-unstyled mega-links mb-0">
+                  <li><a class="dropdown-item fw-semibold text-gold-dark" href="paintings.html">All Curated Paintings</a></li>
+                  <li><a class="dropdown-item fw-semibold" href="#spatialExhibition"><i class="bi bi-stars text-gold-dark me-1"></i>3D Spatial Exhibition</a></li>
+                  <li><a class="dropdown-item" href="paintings.html?cat=abstract">Abstract Paintings</a></li>
+                  <li><a class="dropdown-item" href="paintings.html?cat=buddha">Buddha Paintings</a></li>
+                  <li><a class="dropdown-item" href="paintings.html?cat=cityscape">Cityscape Paintings</a></li>
+                  <li><a class="dropdown-item" href="paintings.html?cat=figurative">Figurative Paintings</a></li>
+                  <li><a class="dropdown-item" href="paintings.html?cat=flower">Flower Paintings</a></li>
+                  <li><a class="dropdown-item" href="paintings.html?cat=ganesha">Ganesha Paintings</a></li>
+                  <li><a class="dropdown-item" href="paintings.html?cat=landscape">Landscape Paintings</a></li>
+                  <li><a class="dropdown-item" href="paintings.html?cat=madhubani">Madhubani Paintings</a></li>
+                  <li><a class="dropdown-item" href="paintings.html?cat=modern">Modern Paintings</a></li>
+                  <li><a class="dropdown-item" href="paintings.html?cat=nature">Nature Paintings</a></li>
+                  <li><a class="dropdown-item" href="paintings.html?cat=radha-krishna">Radha Krishna Paintings</a></li>
+                  <li><a class="dropdown-item" href="paintings.html?cat=warli">Warli Paintings</a></li>
+                  <li><a class="dropdown-item" href="paintings.html?cat=wildlife">Wildlife Paintings</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="offers.html">Offers</a></li>
+          <li class="nav-item"><a class="nav-link" href="artists.html">Top Artists</a></li>
+          <li class="nav-item"><a class="nav-link" href="sell-paintings.html">Sell Paintings</a></li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- Editorial Hero Slideshow -->
+  <section class="hero-gallery">
+    <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="6000">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Atelier Hero"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Living Room Showcase"></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="hero-slide hero-slide-atelier">
+            <img src="assets/img/gallery/hero-atelier.jpg" class="hero-slide-bg" alt="Indian artist applying gold leaf impasto oil paint on Belgian linen">
+            <div class="container">
+              <div class="hero-content">
+                <span class="eyebrow">India's Curated Online Art Gallery</span>
+                <h1 class="hero-title mt-2 mb-3">Original Art from <em>Independent</em> Artists</h1>
+                <p class="hero-lead mb-4">Handpicked original canvases and museum-grade fine art prints by 500+ verified Indian artists. Every artwork ships ready to hang with a signed Certificate of Authenticity.</p>
+                <div class="d-flex flex-wrap gap-3">
+                  <a href="paintings.html" class="btn btn-gold btn-lg">Explore Paintings</a>
+                  <a href="#spatialExhibition" class="btn btn-outline-light btn-lg" id="heroSpatialCta"><i class="bi bi-compass me-1"></i>Walk 3D Exhibition</a>
+                  <a href="sell-paintings.html" class="btn btn-outline-light btn-lg d-none d-md-inline-flex">Sell Your Art</a>
+                </div>
+                <div class="hero-metrics">
+                  <div><b>6,300+</b><span>Original Canvases</span></div>
+                  <div><b>500+</b><span>Verified Artists</span></div>
+                  <div><b>4.6★</b><span>Collector Rating</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="hero-slide hero-slide-interior">
+            <img src="assets/img/gallery/hero-interior.jpg" class="hero-slide-bg" alt="Sunlit luxury living room with large framed contemporary abstract painting">
+            <div class="container">
+              <div class="hero-content">
+                <span class="eyebrow">Curated Living Spaces · Custom Framing</span>
+                <h2 class="hero-title mt-2 mb-3">Elevate Your Space with <span>Timeless Art</span></h2>
+                <p class="hero-lead mb-4">Preview museum-framed editions and large-scale originals designed to anchor contemporary Indian residences and private collections.</p>
+                <div class="d-flex flex-wrap gap-3">
+                  <a href="paintings.html?type=print" class="btn btn-dark btn-lg">Shop Fine Art Prints</a>
+                  <a href="paintings.html?type=original" class="btn btn-outline-dark btn-lg">Browse Originals</a>
+                </div>
+                <div class="hero-metrics">
+                  <div><b>7 Days</b><span>Collector Returns</span></div>
+                  <div><b>Free</b><span>Insured Shipping</span></div>
+                  <div><b>100%</b><span>Artist Signed COA</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev" aria-label="Previous slide">
+        <span class="hero-nav-btn"><i class="bi bi-chevron-left"></i></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next" aria-label="Next slide">
+        <span class="hero-nav-btn"><i class="bi bi-chevron-right"></i></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Collector Trust & Provenance Strip -->
+  <section class="trust-strip">
+    <div class="container">
+      <div class="row g-3 align-items-center text-center text-md-start">
+        <div class="col-6 col-lg-3">
+          <div class="trust-pill">
+            <span class="trust-pill-icon"><i class="bi bi-award"></i></span>
+            <div>
+              <h6>Trusted Since 2014</h6>
+              <p><span class="trust-stars">★★★★★</span> 4.8 Google · 4.6 Trustpilot</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="trust-pill">
+            <span class="trust-pill-icon"><i class="bi bi-patch-check"></i></span>
+            <div>
+              <h6>100% Signed Original Art</h6>
+              <p>Curator-verified with COA</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="trust-pill">
+            <span class="trust-pill-icon"><i class="bi bi-box-seam"></i></span>
+            <div>
+              <h6>Insured Pan-India Delivery</h6>
+              <p>Museum crate &amp; roll packing</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="trust-pill">
+            <span class="trust-pill-icon"><i class="bi bi-arrow-repeat"></i></span>
+            <div>
+              <h6>7-Day Collector Returns</h6>
+              <p>Secure UPI, cards &amp; netbanking</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D Spatial Digital Exhibition (Nocturne Walkthrough) -->
+  <section id="spatialExhibition" class="spatial-gallery" aria-label="ArtNest 3D Spatial Exhibition">
+    <div class="spatial-glow primary" id="spatialGlowPrimary" aria-hidden="true"></div>
+    <div class="spatial-glow secondary" id="spatialGlowSecondary" aria-hidden="true"></div>
+    <div class="spatial-grain" aria-hidden="true"></div>
+    <div class="spatial-vignette" aria-hidden="true"></div>
+
+    <div class="spatial-shell">
+      <div class="spatial-topbar">
+        <div class="spatial-brand">
+          <span class="spatial-dot" aria-hidden="true"></span>
+          <span>NOCTURNE WING · 3D SPATIAL EXHIBITION</span>
+        </div>
+        <div class="spatial-controls-top">
+          <button type="button" class="spatial-pill-btn" id="spatialWheelToggle" aria-pressed="false" title="Enable mouse-wheel stepping inside this gallery">
+            <i class="bi bi-mouse"></i><span>Wheel Walk</span>
+          </button>
+          <button type="button" class="spatial-pill-btn is-gold" id="spatialFsBtn">
+            <i class="bi bi-arrows-fullscreen"></i><span>Fullscreen Walk</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Left Vertical Progress Rail (01..08) -->
+      <nav class="spatial-rail" id="spatialRail" aria-label="Exhibition rooms"></nav>
+
+      <!-- Main 2-Column Spatial Stage -->
+      <div class="spatial-stage-wrap">
+        <div class="spatial-info" id="spatialInfo">
+          <div class="spatial-room"><span class="spatial-room-rule"></span><span id="spRoom">ROOM 01</span></div>
+          <h2 class="spatial-title font-serif" id="spTitle">Golden Drift</h2>
+          <div class="spatial-artist" id="spArtist">KABIR SEN · KOLKATA · 2026</div>
+          <p class="spatial-desc" id="spDesc"></p>
+
+          <div class="spatial-specs">
+            <div><span>MEDIUM</span><b id="spMedium">Oil on Canvas</b></div>
+            <div><span>DIMENSIONS</span><b id="spSize">24 x 18 in</b></div>
+            <div><span>ACQUISITION</span><b id="spPrice">Rs. 7,499</b></div>
+          </div>
+
+          <div class="spatial-actions">
+            <button type="button" class="btn btn-gold btn-sm" id="spInspectBtn"><i class="bi bi-eye me-1"></i>Inspect &amp; Frame</button>
+            <button type="button" class="btn btn-outline-light btn-sm" id="spAddBtn"><i class="bi bi-bag-plus me-1"></i>Acquire Piece</button>
+          </div>
+        </div>
+
+        <div class="spatial-corridor" id="spatialCorridor" aria-live="polite">
+          <!-- Populated dynamically with 3D Z-depth framed paintings -->
+        </div>
+      </div>
+
+      <div class="spatial-footer">
+        <span class="spatial-hint"><i class="bi bi-arrows-move me-1"></i>CLICK DISTANT WORKS, DRAG, OR USE ARROWS TO WALK</span>
+        <div class="spatial-step-btns">
+          <button type="button" class="spatial-nav-link" id="spatialPrev"><i class="bi bi-arrow-left"></i> Back</button>
+          <span class="spatial-sep" aria-hidden="true">·</span>
+          <button type="button" class="spatial-nav-link is-onward" id="spatialNext">Onward <i class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Asymmetric Packery Bento Grid -->
+  <section class="py-5">
+    <div class="container py-2">
+      <div class="sec-head-flanked"><h2>Buy Premium Paintings</h2></div>
+      <p class="sec-sub">Explore India's most sought-after subjects — from contemporary impasto abstracts to sacred folk mastery</p>
+      <div class="packery-grid">
+        <a href="paintings.html?cat=nature" class="pk-card pk-1">
+          <img src="assets/img/gallery/art-nature.jpg" alt="Nature and Scenery Paintings" loading="lazy">
+          <div class="pk-label"><h6>Nature / Scenery</h6><span>Explore Collection →</span></div>
+        </a>
+        <a href="paintings.html?cat=abstract" class="pk-card pk-2">
+          <img src="assets/img/gallery/art-abstract.jpg" alt="Abstract Paintings" loading="lazy">
+          <div class="pk-label"><h6>Abstract Paintings</h6><span>Explore Collection →</span></div>
+        </a>
+        <a href="paintings.html?cat=radha-krishna" class="pk-card pk-3">
+          <img src="assets/img/gallery/art-radha-krishna.jpg" alt="Radha Krishna Paintings" loading="lazy">
+          <div class="pk-label"><h6>Radha Krishna Paintings</h6><span>Explore Collection →</span></div>
+        </a>
+        <a href="paintings.html?cat=buddha" class="pk-card pk-4">
+          <img src="assets/img/gallery/art-buddha.jpg" alt="Buddha Paintings" loading="lazy">
+          <div class="pk-label"><h6>Buddha Paintings</h6><span>Explore Collection →</span></div>
+        </a>
+        <a href="paintings.html?cat=warli" class="pk-card pk-5">
+          <img src="assets/img/gallery/art-warli.jpg" alt="Warli Folk Paintings" loading="lazy">
+          <div class="pk-label"><h6>Warli Paintings</h6><span>Explore Collection →</span></div>
+        </a>
+        <a href="paintings.html?cat=madhubani" class="pk-card pk-6">
+          <img src="assets/img/gallery/art-madhubani.jpg" alt="Madhubani Folk Paintings" loading="lazy">
+          <div class="pk-label"><h6>Madhubani Folk Art</h6><span>Explore Collection →</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Best-Sellers Carousel -->
+  <section class="py-5 bg-cream">
+    <div class="container py-2">
+      <div class="sec-head-flanked"><h2>Best-Sellers</h2></div>
+      <p class="sec-sub">Collector favorites and curator-selected highlights across India</p>
+      <div class="carousel-shell">
+        <button class="track-arrow prev" type="button" data-track-prev="trackBest" aria-label="Scroll left"><i class="bi bi-chevron-left"></i></button>
+        <div class="art-track" id="trackBest"></div>
+        <button class="track-arrow next" type="button" data-track-next="trackBest" aria-label="Scroll right"><i class="bi bi-chevron-right"></i></button>
+      </div>
+      <div class="text-center mt-4">
+        <a href="paintings.html?sort=popular" class="btn btn-outline-dark">View All Best-Sellers</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Chiaroscuro Sanctuary Archway (Interactive Cursor Lantern & 3D Parallax) -->
+  <section id="sanctuaryArchway" class="archway-section" aria-label="The Chiaroscuro Sanctuary Gallery">
+    <div class="archway-stage" id="archwayStage">
+      <div class="archway-hud-top">
+        <span class="archway-eyebrow"><i class="bi bi-brightness-high me-1"></i>CHIAROSCURO SANCTUARY</span>
+        <span class="archway-instruction">Move light across the colonnade to reveal masterworks · Click any illuminated bay</span>
+      </div>
+
+      <!-- Plane 1: Dark moody gallery backdrop + 5 framed artworks + reflective floor -->
+      <div class="archway-layer archway-plane-back archway-scene-dark" id="archwayDarkLayer" aria-hidden="true">
+        <div class="archway-sky"></div>
+        <div class="archway-bays">
+          <div class="archway-bay-art b1"><img src="assets/img/gallery/p-4.jpg" alt=""></div>
+          <div class="archway-bay-art b2"><img src="assets/img/gallery/p-37.jpg" alt=""></div>
+          <div class="archway-bay-art b3 is-center">
+            <div class="archway-halo"></div>
+            <img src="assets/loader.jpeg" alt="" class="archway-center-sculpture">
+            <div class="archway-pedestal"></div>
+          </div>
+          <div class="archway-bay-art b4"><img src="assets/img/gallery/p-61.jpg" alt=""></div>
+          <div class="archway-bay-art b5"><img src="assets/img/gallery/p-31.jpg" alt=""></div>
+        </div>
+        <div class="archway-floor"></div>
+      </div>
+
+      <!-- Plane 2: Illuminated Golden Chiaroscuro Reveal Layer (masked to cursor lantern) -->
+      <div class="archway-layer archway-plane-back archway-scene-lit" id="archwayLitLayer" aria-hidden="true">
+        <div class="archway-sky is-lit"></div>
+        <div class="archway-bays">
+          <div class="archway-bay-art b1"><img src="assets/img/gallery/p-4.jpg" alt=""></div>
+          <div class="archway-bay-art b2"><img src="assets/img/gallery/p-37.jpg" alt=""></div>
+          <div class="archway-bay-art b3 is-center">
+            <div class="archway-halo is-lit"></div>
+            <img src="assets/loader.jpeg" alt="" class="archway-center-sculpture">
+            <div class="archway-pedestal"></div>
+          </div>
+          <div class="archway-bay-art b4"><img src="assets/img/gallery/p-61.jpg" alt=""></div>
+          <div class="archway-bay-art b5"><img src="assets/img/gallery/p-31.jpg" alt=""></div>
+        </div>
+        <div class="archway-floor is-lit"></div>
+      </div>
+
+      <!-- Plane 3: Foreground Classical Stone Colonnade & Arches (3D Parallax) -->
+      <div class="archway-layer archway-plane-front" id="archwayColonnade" aria-hidden="true">
+        <svg class="archway-svg archway-svg-dark" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="archStoneDark" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0b0908"/>
+              <stop offset="55%" stop-color="#171310"/>
+              <stop offset="84%" stop-color="#110e0b"/>
+              <stop offset="100%" stop-color="#070605"/>
+            </linearGradient>
+            <linearGradient id="archPillarDark" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#090706"/>
+              <stop offset="32%" stop-color="#1e1915"/>
+              <stop offset="56%" stop-color="#28211b"/>
+              <stop offset="100%" stop-color="#090706"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#archStoneDark)" fill-rule="evenodd" d="
+            M0,0 H1440 V590 H0 Z
+            M48,590 V215 A110.5,110.5 0 0 1 269,215 V590 Z
+            M315,590 V215 A110.5,110.5 0 0 1 536,215 V590 Z
+            M582,590 V225 A138,138 0 0 1 858,225 V590 Z
+            M904,590 V215 A110.5,110.5 0 0 1 1125,215 V590 Z
+            M1171,590 V215 A110.5,110.5 0 0 1 1392,215 V590 Z
+          "/>
+          <!-- Classical Column Shafts, Capitals & Mouldings -->
+          <g fill="url(#archPillarDark)">
+            <rect x="269" y="210" width="46" height="380"/>
+            <rect x="536" y="218" width="46" height="372"/>
+            <rect x="858" y="218" width="46" height="372"/>
+            <rect x="1125" y="210" width="46" height="380"/>
+          </g>
+          <g fill="#2b231c" opacity="0.85">
+            <rect x="261" y="202" width="62" height="14" rx="2"/>
+            <rect x="528" y="210" width="62" height="14" rx="2"/>
+            <rect x="850" y="210" width="62" height="14" rx="2"/>
+            <rect x="1117" y="202" width="62" height="14" rx="2"/>
+            <rect x="261" y="576" width="62" height="14" rx="2"/>
+            <rect x="528" y="576" width="62" height="14" rx="2"/>
+            <rect x="850" y="576" width="62" height="14" rx="2"/>
+            <rect x="1117" y="576" width="62" height="14" rx="2"/>
+          </g>
+          <!-- Subtle carved arch ring outlines -->
+          <g fill="none" stroke="rgba(181,150,119,0.22)" stroke-width="2">
+            <path d="M48,590 V215 A110.5,110.5 0 0 1 269,215 V590"/>
+            <path d="M315,590 V215 A110.5,110.5 0 0 1 536,215 V590"/>
+            <path d="M582,590 V225 A138,138 0 0 1 858,225 V590"/>
+            <path d="M904,590 V215 A110.5,110.5 0 0 1 1125,215 V590"/>
+            <path d="M1171,590 V215 A110.5,110.5 0 0 1 1392,215 V590"/>
+          </g>
+        </svg>
+
+        <!-- Golden Rim-Lit Colonnade Specular Layer (revealed by cursor lantern) -->
+        <svg class="archway-svg archway-svg-lit" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice">
+          <g fill="none" stroke="rgba(255,214,148,0.68)" stroke-width="3">
+            <path d="M48,590 V215 A110.5,110.5 0 0 1 269,215 V590"/>
+            <path d="M315,590 V215 A110.5,110.5 0 0 1 536,215 V590"/>
+            <path d="M582,590 V225 A138,138 0 0 1 858,225 V590"/>
+            <path d="M904,590 V215 A110.5,110.5 0 0 1 1125,215 V590"/>
+            <path d="M1171,590 V215 A110.5,110.5 0 0 1 1392,215 V590"/>
+          </g>
+          <g fill="rgba(224,179,112,0.22)">
+            <rect x="278" y="216" width="6" height="360"/>
+            <rect x="292" y="216" width="5" height="360"/>
+            <rect x="545" y="224" width="6" height="352"/>
+            <rect x="559" y="224" width="5" height="352"/>
+            <rect x="867" y="224" width="6" height="352"/>
+            <rect x="881" y="224" width="5" height="352"/>
+            <rect x="1134" y="216" width="6" height="360"/>
+            <rect x="1148" y="216" width="5" height="360"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Plane 4: Drifting Golden Embers + Lantern Orb -->
+      <canvas id="archwayMotesCanvas" class="archway-motes" aria-hidden="true"></canvas>
+      <div class="archway-lantern-orb" id="archwayOrb" aria-hidden="true"></div>
+
+      <!-- Interactive Archway Click Targets & Illuminated Plaques -->
+      <div class="archway-hotspots">
+        <button type="button" class="archway-hotspot h1" data-qv="4" aria-label="Inspect Golden Drift">
+          <span class="archway-plaque"><em>Abstract</em><b>Golden Drift</b><small>Inspect Work →</small></span>
+        </button>
+        <button type="button" class="archway-hotspot h2" data-qv="37" aria-label="Inspect Sahyadri Morning">
+          <span class="archway-plaque"><em>Landscape</em><b>Sahyadri Morning</b><small>Inspect Work →</small></span>
+        </button>
+        <button type="button" class="archway-hotspot h3" id="archwayCenterAction" data-replay-loader="1" aria-label="Replay Studio Color Intro">
+          <span class="archway-plaque is-center"><em>Atelier Muse</em><b>The Color Origin</b><small>Replay Intro ✦</small></span>
+        </button>
+        <button type="button" class="archway-hotspot h4" data-qv="61" aria-label="Inspect Divine Love">
+          <span class="archway-plaque"><em>Devotional</em><b>Divine Love</b><small>Inspect Work →</small></span>
+        </button>
+        <button type="button" class="archway-hotspot h5" data-qv="31" aria-label="Inspect Vighnaharta">
+          <span class="archway-plaque"><em>Sacred Gold</em><b>Vighnaharta</b><small>Inspect Work →</small></span>
+        </button>
+      </div>
+
+      <!-- Clean single-focus bar on mobile (<768px) to avoid narrow plaque overlap -->
+      <div class="archway-mobile-bar d-md-none" id="archwayMobileBar">
+        <div class="archway-mobile-meta">
+          <em id="archwayMobCat">Atelier Muse</em>
+          <b id="archwayMobTitle">The Color Origin</b>
+        </div>
+        <button type="button" class="btn btn-sm btn-gold py-1 px-3" id="archwayMobBtn">Replay Intro</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wildlife Paintings Carousel -->
+  <section class="py-5">
+    <div class="container py-2">
+      <div class="sec-head-flanked"><h2>Wildlife Paintings</h2></div>
+      <p class="sec-sub">Evocative fauna studies in warm ochre, bronze, and wilderness shadows</p>
+      <div class="carousel-shell">
+        <button class="track-arrow prev" type="button" data-track-prev="trackWildlife" aria-label="Scroll left"><i class="bi bi-chevron-left"></i></button>
+        <div class="art-track" id="trackWildlife"></div>
+        <button class="track-arrow next" type="button" data-track-next="trackWildlife" aria-label="Scroll right"><i class="bi bi-chevron-right"></i></button>
+      </div>
+      <div class="text-center mt-4">
+        <a href="paintings.html?cat=wildlife" class="btn btn-outline-dark">View All Wildlife</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Split Banner -->
+  <section class="editorial-split py-5">
+    <div class="container py-3">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="editorial-frame-wrap">
+            <img src="assets/img/gallery/hero-interior.jpg" alt="Curated art collection in luxury residence">
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <span class="eyebrow">Curatorial Philosophy</span>
+          <h2 class="font-serif display-6 mt-2 mb-3">Awe-inspiring art collections for your wall</h2>
+          <p class="text-muted mb-4">Whether anchoring a quiet sanctuary, curating a sculptural foyer, or gifting an heirloom canvas, every painting on ArtNest is selected for lasting craftsmanship, tonal depth, and provenance.</p>
+          <div class="row g-3 mb-4">
+            <div class="col-6">
+              <div class="p-3 bg-white border border-line rounded-3">
+                <b class="d-block font-serif fs-4 text-gold-dark">Direct</b>
+                <span class="small text-muted">From studio to collector</span>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-3 bg-white border border-line rounded-3">
+                <b class="d-block font-serif fs-4 text-gold-dark">Bespoke</b>
+                <span class="small text-muted">Museum framing options</span>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="paintings.html?type=original" class="btn btn-gold">Explore Originals</a>
+            <a href="about.html" class="btn btn-outline-dark">Our Gallery Story</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Landscape Paintings Carousel -->
+  <section class="py-5">
+    <div class="container py-2">
+      <div class="sec-head-flanked"><h2>Landscape Paintings</h2></div>
+      <p class="sec-sub">Atmospheric horizons, monsoon ghats, and sunlit Himalayan mists</p>
+      <div class="carousel-shell">
+        <button class="track-arrow prev" type="button" data-track-prev="trackLandscape" aria-label="Scroll left"><i class="bi bi-chevron-left"></i></button>
+        <div class="art-track" id="trackLandscape"></div>
+        <button class="track-arrow next" type="button" data-track-next="trackLandscape" aria-label="Scroll right"><i class="bi bi-chevron-right"></i></button>
+      </div>
+      <div class="text-center mt-4">
+        <a href="paintings.html?cat=landscape" class="btn btn-outline-dark">View All Landscapes</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Room Lookbook ("Where Silence Meets Serenity") -->
+  <section class="py-5 bg-cream" id="lookbookSection">
+    <div class="container py-2">
+      <div class="sec-head-flanked"><h2>Where Silence Meets Serenity</h2></div>
+      <p class="sec-sub">Click any glowing gallery pin to inspect the artwork, framing, and dimensions in situ</p>
+      <div class="lookbook-wrap">
+        <div class="lookbook-stage">
+          <img src="assets/img/gallery/lookbook-serenity.jpg" class="lookbook-img" alt="Curated gallery wall living room lookbook">
+          <div class="lookbook-lantern" aria-hidden="true"></div>
+          <div class="lookbook-overlay-title d-none d-md-block">
+            <span class="eyebrow text-gold">Shop the Gallery Wall</span>
+            <h3 class="font-serif text-white">Meditation &amp; Earth Study</h3>
+            <p>3 curated works paired on deep olive plaster</p>
+          </div>
+          <button type="button" class="hotspot-pin" data-pin="1" style="left:27.8%;top:41%;" aria-label="Inspect left botanical painting">1</button>
+          <button type="button" class="hotspot-pin active" data-pin="2" style="left:50%;top:40%;" aria-label="Inspect center Buddha painting">2</button>
+          <button type="button" class="hotspot-pin" data-pin="3" style="left:72.3%;top:41%;" aria-label="Inspect right abstract painting">3</button>
+          <div class="lookbook-card" id="lookbookCard"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Curated Style Explorer (Modern, Flower, Madhubani, Cityscape, Ganesha) -->
+  <section class="py-5">
+    <div class="container py-2">
+      <div class="sec-head-flanked"><h2>Explore By Style</h2></div>
+      <p class="sec-sub">Switch effortlessly across modern studio traditions and timeless Indian heritage forms</p>
+      <div class="style-tabs" id="curatedTabs">
+        <button type="button" class="style-tab active" data-style-tab="modern">Modern</button>
+        <button type="button" class="style-tab" data-style-tab="flower">Flower</button>
+        <button type="button" class="style-tab" data-style-tab="madhubani">Madhubani</button>
+        <button type="button" class="style-tab" data-style-tab="cityscape">Cityscape</button>
+        <button type="button" class="style-tab" data-style-tab="ganesha">Ganesha</button>
+        <button type="button" class="style-tab" data-style-tab="nature">Nature</button>
+        <button type="button" class="style-tab" data-style-tab="abstract">Abstract</button>
+      </div>
+      <div class="carousel-shell">
+        <button class="track-arrow prev" type="button" data-track-prev="curatedTrack" aria-label="Scroll left"><i class="bi bi-chevron-left"></i></button>
+        <div class="art-track" id="curatedTrack"></div>
+        <button class="track-arrow next" type="button" data-track-next="curatedTrack" aria-label="Scroll right"><i class="bi bi-chevron-right"></i></button>
+      </div>
+      <div class="text-center mt-4">
+        <a href="paintings.html?cat=modern" class="btn btn-outline-dark" id="curatedViewAll">Explore Modern <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Browse By Medium (Originals vs Prints) -->
+  <section class="py-5 bg-cream">
+    <div class="container py-2">
+      <div class="sec-head-flanked"><h2>Browse By Medium</h2></div>
+      <p class="sec-sub">Choose between one-of-a-kind hand-painted canvases and archival framed editions</p>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <a href="paintings.html?type=original" class="medium-card">
+            <img src="assets/img/gallery/medium-originals.jpg" alt="Original paintings on studio easel">
+            <div class="medium-plaque">
+              <h3 class="font-serif">Original Paintings</h3>
+              <span>One-of-a-Kind · Signed COA</span>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-6">
+          <a href="paintings.html?type=print" class="medium-card">
+            <img src="assets/img/gallery/medium-prints.jpg" alt="Museum framed fine art prints">
+            <div class="medium-plaque">
+              <h3 class="font-serif">Fine Art Prints</h3>
+              <span>Archival Giclée · Custom Frames</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Independent Artist Callout -->
+  <section class="py-5">
+    <div class="container">
+      <div class="atelier-banner">
+        <div>
+          <span class="eyebrow text-gold">For Indian Artists &amp; Studios</span>
+          <h2 class="font-serif">Showcase your paintings to discerning collectors</h2>
+          <p>Join 500+ independent Indian artists. Zero upfront listing fees, full logistics support, insured pickup, and direct collector inquiries.</p>
+        </div>
+        <a href="sell-paintings.html" class="btn btn-gold btn-lg position-relative z-1">Start Selling Today</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials & Collector Rating Band -->
+  <section class="testi-wrap py-5">
+    <div class="container py-2">
+      <div class="sec-head-flanked"><h2>Artists &amp; Collectors Say</h2></div>
+      <p class="sec-sub">Verified stories from studios and living rooms across India</p>
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-4">
+          <div class="testi-box" id="artistTestiCard">
+            <div>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="testi-tag">Artist Voice</span>
+                <span class="stars-emerald small">★★★★★</span>
+              </div>
+              <p class="testi-quote"></p>
+            </div>
+            <div class="d-flex justify-content-between align-items-center border-top pt-3">
+              <div>
+                <h6 class="mb-0 fw-semibold testi-name"></h6>
+                <small class="text-muted testi-loc"></small>
+              </div>
+              <div class="d-flex gap-1">
+                <button type="button" class="btn btn-sm btn-outline-dark rounded-circle p-0" style="width:32px;height:32px" data-testi="artist:-1" aria-label="Previous artist review"><i class="bi bi-chevron-left"></i></button>
+                <button type="button" class="btn btn-sm btn-outline-dark rounded-circle p-0" style="width:32px;height:32px" data-testi="artist:1" aria-label="Next artist review"><i class="bi bi-chevron-right"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="score-card">
+            <span class="eyebrow text-gold mb-2">Verified Marketplace</span>
+            <div class="score-big">4.6</div>
+            <div class="stars-gold fs-5 my-2">★★★★★</div>
+            <h5 class="font-serif mb-1">Excellent Collector Rating</h5>
+            <p class="small text-white-50 mb-3">Based on 47+ verified artist &amp; collector reviews across Google and Trustpilot</p>
+            <div class="d-flex gap-3 small text-white-50">
+              <span><i class="bi bi-google text-gold me-1"></i>4.8 ★</span>
+              <span>·</span>
+              <span><i class="bi bi-star-fill text-success me-1"></i>Trustpilot 4.6 ★</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="testi-box" id="buyerTestiCard">
+            <div>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="testi-tag buyer">Collector Voice</span>
+                <span class="stars-emerald small">★★★★★</span>
+              </div>
+              <p class="testi-quote"></p>
+            </div>
+            <div class="d-flex justify-content-between align-items-center border-top pt-3">
+              <div>
+                <h6 class="mb-0 fw-semibold testi-name"></h6>
+                <small class="text-muted testi-loc"></small>
+              </div>
+              <div class="d-flex gap-1">
+                <button type="button" class="btn btn-sm btn-outline-dark rounded-circle p-0" style="width:32px;height:32px" data-testi="buyer:-1" aria-label="Previous buyer review"><i class="bi bi-chevron-left"></i></button>
+                <button type="button" class="btn btn-sm btn-outline-dark rounded-circle p-0" style="width:32px;height:32px" data-testi="buyer:1" aria-label="Next buyer review"><i class="bi bi-chevron-right"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collector Journal Preview -->
+  <section class="py-5">
+    <div class="container py-2">
+      <div class="sec-head-editorial">
+        <div>
+          <span class="eyebrow">The Collector Journal</span>
+          <h2 class="font-serif">Stories, Curation &amp; Interior Guides</h2>
+        </div>
+        <a href="blog.html" class="view-all">Read All Articles <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <article class="blog-card">
+            <a href="blog-details.html"><img src="assets/img/gallery/art-landscape.jpg" alt="Choosing living room art" loading="lazy"></a>
+            <div class="p-4">
+              <span class="eyebrow">Interior Scale</span>
+              <h5 class="font-serif mt-2"><a href="blog-details.html">How to choose the right painting scale for your living room</a></h5>
+              <p class="small text-muted mb-3">Proportion, eye-level placement, and lighting tips for serene walls.</p>
+              <a href="blog-details.html" class="view-all">Read Article <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="blog-card">
+            <a href="blog-details.html"><img src="assets/img/gallery/art-madhubani.jpg" alt="Madhubani art heritage" loading="lazy"></a>
+            <div class="p-4">
+              <span class="eyebrow">Folk Heritage</span>
+              <h5 class="font-serif mt-2"><a href="blog-details.html">Madhubani art: sacred motifs, natural pigments &amp; meaning</a></h5>
+              <p class="small text-muted mb-3">Tracing the symbolic visual poetry of Mithila's master painters.</p>
+              <a href="blog-details.html" class="view-all">Read Article <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="blog-card">
+            <a href="blog-details.html"><img src="assets/img/gallery/art-abstract.jpg" alt="Original vs fine art print" loading="lazy"></a>
+            <div class="p-4">
+              <span class="eyebrow">Collector Guide</span>
+              <h5 class="font-serif mt-2"><a href="blog-details.html">Original canvas vs archival fine art print – how to collect</a></h5>
+              <p class="small text-muted mb-3">Understanding brushwork, edition framing, and long-term care.</p>
+              <a href="blog-details.html" class="view-all">Read Article <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Newsletter -->
+<section class="newsletter py-5">
+  <div class="container text-center py-2">
+    <span class="eyebrow text-gold">Private Previews</span>
+    <h3 class="font-serif mt-2 mb-2">Join the ArtNest Collector Circle</h3>
+    <p class="mb-4 text-white-50">New studio acquisitions, artist features, and private view invitations — delivered weekly.</p>
+    <form class="nl-form mx-auto d-flex" onsubmit="event.preventDefault();toast('Welcome to the Collector Circle! Use code WELCOME10 for 10% off.');this.reset();">
+      <input type="email" class="form-control" placeholder="Enter your email address" required>
+      <button class="btn btn-gold">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- Unified Luxury Footer -->
+<footer class="site-footer pt-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <a class="logo d-inline-flex mb-3" href="index.html">
+          <span class="logo-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span>Art<span class="accent">Nest</span><small>.in</small></span>
+        </a>
+        <p class="small">ArtNest is India's curated online art gallery connecting discerning collectors with original paintings and museum-grade prints directly from independent Indian artists.</p>
+        <div class="social mt-3">
+          <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+          <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>For Artists</h6>
+        <ul>
+          <li><a href="sell-paintings.html#advertise">Exhibition &amp; Ads</a></li>
+          <li><a href="sell-paintings.html">Artist Registration</a></li>
+          <li><a href="tips-for-artists.html">Tips for Artists</a></li>
+          <li><a href="artists.html">All Artists</a></li>
+          <li><a href="paintings.html">All Paintings</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Categories</h6>
+        <ul>
+          <li><a href="paintings.html?cat=abstract">Abstract</a></li>
+          <li><a href="paintings.html?cat=figurative">Figurative</a></li>
+          <li><a href="paintings.html?cat=landscape">Landscape</a></li>
+          <li><a href="paintings.html?cat=nature">Nature &amp; Scenery</a></li>
+          <li><a href="paintings.html?cat=religious">Religious Art</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Information</h6>
+        <ul>
+          <li><a href="#spatialExhibition">3D Exhibition</a></li>
+          <li><a href="#" data-replay-loader="1">Replay Color Intro</a></li>
+          <li><a href="faq.html">Collector FAQ</a></li>
+          <li><a href="video-gallery.html">Studio Videos</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="blog.html">Journal</a></li>
+          <li><a href="about.html">About Gallery</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Policies</h6>
+        <ul>
+          <li><a href="policies.html#privacy">Privacy Policy</a></li>
+          <li><a href="policies.html#payment">Payment Policy</a></li>
+          <li><a href="policies.html#refund">Refund &amp; Returns</a></li>
+          <li><a href="policies.html#shipping">Shipping &amp; Care</a></li>
+          <li><a href="policies.html#terms">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-2 mt-5 py-3 small">
+      <span>&copy; <span id="yr"></span> ArtNest.in · Curated Fine Art Gallery</span>
+      <span class="pay"><i class="bi bi-shield-check text-gold me-1"></i> Secure Checkout · UPI · Cards · Netbanking</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Collector Shopping Bag Drawer -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartDrawer">
+  <div class="offcanvas-header border-bottom">
+    <h5 class="offcanvas-title font-serif">Collector Bag</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column">
+    <div id="drawerItems" class="flex-grow-1 overflow-auto pe-1"></div>
+
+    <div class="pt-2 border-top">
+      <div class="small fw-semibold text-uppercase text-muted mb-2" style="font-size:.68rem;letter-spacing:.1em">You May Also Like</div>
+      <div id="drawerRecs"></div>
+    </div>
+
+    <div class="border-top pt-3 mt-2">
+      <div class="input-group input-group-sm mb-2">
+        <input id="drawerCouponInput" class="form-control" placeholder="Promo code (ART10 / WELCOME10)">
+        <button type="button" class="btn btn-outline-dark" id="drawerCouponApply">Apply</button>
+      </div>
+      <input id="drawerNote" class="form-control form-control-sm mb-3" placeholder="Add gift message or delivery note…">
+      <div class="d-flex justify-content-between small text-success mb-1 d-none" id="drawerDiscRow">
+        <span>Collector Discount</span><b id="drawerDisc">- Rs. 0</b>
+      </div>
+      <div class="d-flex justify-content-between mb-3">
+        <span>Estimated Subtotal</span><b class="fs-6" id="drawerTotal">Rs. 0</b>
+      </div>
+      <a href="cart.html" class="btn btn-outline-dark w-100 mb-2">View Bag</a>
+      <a href="checkout.html" class="btn btn-gold w-100">Proceed to Checkout</a>
+    </div>
+  </div>
+</div>
+
+<!-- Search Modal -->
+<div class="modal fade" id="searchModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content p-4 border-0" style="border-radius:14px">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="eyebrow">Search The Collection</span>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form action="paintings.html" class="d-flex gap-2">
+        <input name="q" class="form-control form-control-lg" placeholder="Search paintings, artists, mediums, or styles…" autofocus>
+        <button class="btn btn-gold px-4"><i class="bi bi-search"></i></button>
+      </form>
+      <div class="d-flex flex-wrap gap-2 mt-3 small">
+        <span class="text-muted">Trending:</span>
+        <a href="paintings.html?cat=buddha" class="badge text-bg-light text-decoration-none">Buddha</a>
+        <a href="paintings.html?cat=abstract" class="badge text-bg-light text-decoration-none">Abstract Gold</a>
+        <a href="paintings.html?cat=madhubani" class="badge text-bg-light text-decoration-none">Madhubani</a>
+        <a href="paintings.html?type=original" class="badge text-bg-light text-decoration-none">Originals</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap"><div id="toast" class="toast align-items-center border-0" role="status"><div class="toast-body"></div></div></div>
+<a href="https://wa.me/910000000000" class="wa-float" aria-label="Art Advisor Concierge"><i class="bi bi-whatsapp"></i><span>Art Advisor</span></a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
